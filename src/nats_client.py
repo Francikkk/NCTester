@@ -1,14 +1,17 @@
 import asyncio
 import json
+
 import nats
+from nats.aio.msg import Msg
 
 nats_address = input("Enter NATS address: ") or "localhost"
 nats_port = input("Enter NATS port: ") or "4223"
 
-async def main():
+
+async def main() -> None:
     nc = await nats.connect(f"nats://{nats_address}:{nats_port}")
 
-    async def message_handler(msg):
+    async def message_handler(msg: Msg) -> None:
         data = msg.data.decode()
         try:
             parsed = json.loads(data)
@@ -28,6 +31,7 @@ async def main():
         print("\nInterrupted by user, shutting down...")
     finally:
         await nc.close()
+
 
 if __name__ == "__main__":
     try:
