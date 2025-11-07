@@ -1,0 +1,15 @@
+nats-py
+markdown
+black
+mypy
+isort
+ruff
+bandit
+pre-commit
+coverage
+pytest
+pytest-qt
+pytest-cov
+setuptools
+pyinstaller
+pillow
